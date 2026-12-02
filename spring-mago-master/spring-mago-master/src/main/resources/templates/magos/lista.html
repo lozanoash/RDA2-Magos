@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1> LISTAR MAGOS </h1>
+<table>
+    <thead>
+
+    <tr>
+        <!--TH PARA LAS CABECERAS-->
+        <th>ID</th>
+        <th>MAGO</th>
+        <th>PODER</th>
+        <th>GREMIO</th>
+        <th>ACCIONES</th>
+    </tr>
+    </thead>
+    
+    <tb>
+        <tr th:each="mago:${magos}">
+            <!--TD PARA Los elementos de la tabla-->
+            <td th:text="${mago.id}"> </td>
+            <td th:text="${mago.nombre}"></td>
+            <td th:text="${mago.nivelPoder}"></td>
+            <td th:text="${mago.gremio}"></td>
+            <td>
+                <a th:href="@{/magos/eliminar/{id}(id=${mago.id})}" >Eliminar</a>
+                <a th:href="">Editar</a>
+            </td>
+        </tr>
+    </tb>
+</table>
+</body>
+</html>
